@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PulseOne Smartwatch: tecnologia, saúde e conectividade no seu pulso.">
+    <meta name="author" content="PulseOne Store">
+    <title>PulseOne | Smartwatch Pro</title>
+
+    <style>
+        :root {
+            --primary: #6d5dfc;
+            --primary-dark: #5143d9;
+            --secondary: #16b8a6;
+            --ink: #172033;
+            --muted: #667085;
+            --bg: #f6f7fc;
+            --white: #fff;
+            --line: #e6e8f0;
+            --soft: #eeecff;
+            --shadow: 0 12px 32px rgba(27, 32, 65, .09);
+            --radius: 18px;
+            --max: 1120px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            color: var(--ink);
+            background: var(--white);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        .container {
+            width: min(var(--max), calc(100% - 40px));
+            margin: auto;
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(255, 255, 255, .94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-weight: 900;
+            font-size: 1.2rem;
+            letter-spacing: -.5px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, var(--primary), #9a72ff);
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        .brand small {
+            display: block;
+            color: var(--muted);
+            font-size: .68rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .links {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+            color: #596174;
+            font-weight: 650;
+            font-size: .92rem;
+        }
+
+        .links a:hover {
+            color: var(--primary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            border-radius: 999px;
+            padding: 13px 22px;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px #6d5dfc35;
+        }
+
+        .btn.light {
+            background: white;
+            color: var(--primary);
+            border: 1px solid #ddd9ff;
+        }
+
+        .menu {
+            display: none;
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 1.2rem;
+        }
+
+        .hero {
+            background:
+                radial-gradient(circle at 80% 25%, #dcd8ff 0, transparent 28%),
+                linear-gradient(120deg, #f4f2ff, #f4fbff);
+            padding: 78px 0 72px;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-dark);
+            font-size: .78rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            background: #fff;
+            padding: 8px 13px;
+            border-radius: 30px;
+            border: 1px solid #e7e2ff;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4.35rem);
+            line-height: 1.06;
+            letter-spacing: -2px;
+            margin: 20px 0;
+        }
+
+        h1 span {
+            color: var(--primary);
+        }
+
+        .hero-copy {
+            max-width: 550px;
+            color: var(--muted);
+            font-size: 1.08rem;
+            margin-bottom: 26px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero-note {
+            margin-top: 22px;
+            color: #7a8294;
+            font-size: .84rem;
+        }
+
+        .watch-stage {
+            min-height: 360px;
+            border-radius: 32px;
+            background: linear-gradient(145deg, #262344, #111827);
+            display: grid;
+            place-items: center;
+            position: relative;
+            box-shadow: 0 28px 60px #24204430;
+        }
+
+        .watch-stage:before,
+        .watch-stage:after {
+            content: "";
+            position: absolute;
+            border: 1px solid #ffffff20;
+            border-radius: 50%;
+            width: 290px;
+            height: 290px;
+        }
+
+        .watch-stage:after {
+            width: 350px;
+            height: 350px;
+        }
+
+        .watch {
+            width: 150px;
+            height: 190px;
+            border-radius: 38px;
+            background: linear-gradient(145deg, #303449, #080b14);
+            border: 8px solid #50546a;
+            box-shadow: 0 18px 35px #0008;
+            z-index: 1;
+            display: grid;
+            place-items: center;
+            position: relative;
+        }
+
+        .watch:before,
+        .watch:after {
+            content: "";
+            position: absolute;
+            width: 82px;
+            height: 75px;
+            background: linear-gradient(90deg, #25283a, #555a72);
+            left: 26px;
+            z-index: -1;
+        }
+
+        .watch:before {
+            top: -78px;
+            border-radius: 25px 25px 8px 8px;
+        }
+
+        .watch:after {
+            bottom: -78px;
+            border-radius: 8px 8px 25px 25px;
+        }
+
+        .watch-screen {
+            width: 100%;
+            height: 100%;
+            border-radius: 27px;
+            background: radial-gradient(circle at 70% 20%, #4e45a8, #11182d 65%);
+            color: white;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .watch-screen strong {
+            font-size: 2rem;
+            line-height: 1.2;
+        }
+
+        .watch-screen small {
+            color: #c8c5ff;
+            font-size: .65rem;
+            letter-spacing: 1px;
+        }
+
+        .watch-screen .pulse {
+            font-size: 1.4rem;
+            color: #5ef0c1;
+            margin-top: 10px;
+        }
+
+        .floating-tag {
+            position: absolute;
+            z-index: 2;
+            background: white;
+            border-radius: 14px;
+            padding: 10px 14px;
+            box-shadow: var(--shadow);
+            font-weight: 800;
+            font-size: .82rem;
+        }
+
+        .tag-one {
+            top: 48px;
+            left: 25px;
+        }
+
+        .tag-two {
+            bottom: 45px;
+            right: 22px;
+        }
+
+        section {
+            padding: 76px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 660px;
+            margin: 0 auto 38px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            letter-spacing: -1px;
+            margin-bottom: 9px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+        }
+
+        .features {
+            background: #fff;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+        }
+
+        .feature {
+            padding: 25px 21px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: white;
+            transition: .2s;
+        }
+
+        .feature:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+            border-color: #d6d1ff;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: var(--soft);
+            display: grid;
+            place-items: center;
+            font-size: 1.35rem;
+            margin-bottom: 16px;
+        }
+
+        .feature h3 {
+            font-size: 1rem;
+            margin-bottom: 7px;
+        }
+
+        .feature p {
+            color: var(--muted);
+            font-size: .88rem;
+        }
+
+        .product {
+            background: var(--bg);
+        }
+
+        .product-card {
+            display: grid;
+            grid-template-columns: .85fr 1.15fr;
+            gap: 40px;
+            align-items: center;
+            background: white;
+            border: 1px solid var(--line);
+            padding: 34px;
+            border-radius: 26px;
+            box-shadow: var(--shadow);
+        }
+
+        .product-visual {
+            min-height: 300px;
+            border-radius: 20px;
+            background: linear-gradient(145deg, #e9e6ff, #e4f8f5);
+            display: grid;
+            place-items: center;
+        }
+
+        .mini-watch {
+            width: 118px;
+            height: 145px;
+            border-radius: 31px;
+            border: 7px solid #34364c;
+            background: linear-gradient(140deg, #282b43, #090d18);
+            box-shadow: 0 15px 25px #1d234533;
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .product-info h2 {
+            font-size: 2rem;
+            letter-spacing: -1px;
+            margin: 8px 0;
+        }
+
+        .product-info p {
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin: 14px 0;
+        }
+
+        .price small {
+            font-size: .85rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .checks {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 18px 0 24px;
+        }
+
+        .checks li:before {
+            content: "✓";
+            color: var(--secondary);
+            font-weight: 900;
+            margin-right: 8px;
+        }
+
+        .contact {
+            background: linear-gradient(135deg, #f5f3ff, #f2fbfa);
+        }
+
+        .form-card {
+            max-width: 720px;
+            margin: auto;
+            background: white;
+            padding: 34px;
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-card h3 {
+            text-align: center;
+            font-size: 1.35rem;
+        }
+
+        .form-intro {
+            text-align: center;
+            color: var(--muted);
+            margin: 5px 0 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field.full {
+            grid-column: 1/-1;
+        }
+
+        label {
+            font-weight: 750;
+            font-size: .86rem;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #dfe2eb;
+            border-radius: 10px;
+            background: #fff;
+            color: var(--ink);
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px #6d5dfc18;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .form-card button {
+            width: 100%;
+            margin-top: 18px;
+        }
+
+        .error {
+            color: #d92d20;
+            font-size: .78rem;
+        }
+
+        .success {
+            display: none;
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 10px;
+            background: #e5faf4;
+            color: #087f68;
+            text-align: center;
+            font-weight: 750;
+        }
+
+        .success.show {
+            display: block;
+        }
+
+        .footer {
+            background: #17172b;
+            color: #c6c7d5;
+            padding: 35px 0;
+            text-align: center;
+        }
+
+        .footer strong {
+            color: white;
+        }
+
+        .footer p {
+            font-size: .85rem;
+            margin-top: 5px;
+        }
+
+        /* PAINEL ANALYTICS */
+
+        .debug-fab {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 100;
+            border: 0;
+            border-radius: 50%;
+            width: 58px;
+            height: 58px;
+            background: #25233f;
+            color: white;
+            font-size: 1.45rem;
+            box-shadow: 0 8px 25px #17172b55;
+            cursor: pointer;
+        }
+
+        .debug-panel {
+            display: none;
+            position: fixed;
+            right: 22px;
+            bottom: 92px;
+            width: min(370px, calc(100vw - 30px));
+            max-height: 80vh;
+            overflow: auto;
+            z-index: 101;
+            background: #171b2b;
+            color: #e7eaf3;
+            border: 1px solid #39415a;
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 20px 55px #0005;
+        }
+
+        .debug-panel.show {
+            display: block;
+            animation: appear .2s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .debug-panel h4 {
+            font-size: 1rem;
+            margin-bottom: 12px;
+            color: white;
+        }
+
+        .stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 7px 0;
+            border-bottom: 1px dashed #3b4358;
+            font-size: .8rem;
+        }
+
+        .stat strong {
+            color: #9e94ff;
+        }
+
+        .debug-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7px;
+            margin-top: 14px;
+        }
+
+        .debug-actions button {
+            padding: 9px 7px;
+            border: 1px solid #46506a;
+            background: #252d43;
+            color: #e7eaf3;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: .76rem;
+        }
+
+        .debug-actions button.primary {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .debug-actions button.danger {
+            border-color: #a34a5c;
+            color: #ffc4cc;
+        }
+
+        #jsonPreview {
+            width: 100%;
+            height: 115px;
+            margin-top: 12px;
+            background: #0d1220;
+            color: #d9def0;
+            border: 1px solid #39415a;
+            border-radius: 8px;
+            padding: 9px;
+            font: .7rem monospace;
+        }
+
+        @media(max-width:850px) {
+
+            .hero-grid,
+            .product-card {
+                grid-template-columns: 1fr;
+            }
+
+            .watch-stage {
+                min-height: 320px;
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width:640px) {
+            .nav {
+                height: 68px;
+            }
+
+            .menu {
+                display: block;
+            }
+
+            .links {
+                display: none;
+                position: absolute;
+                top: 68px;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 18px 22px 22px;
+                flex-direction: column;
+                align-items: stretch;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .links.open {
+                display: flex;
+            }
+
+            .links a {
+                padding: 8px;
+            }
+
+            .hero {
+                padding: 55px 0;
+            }
+
+            .hero-grid {
+                gap: 35px;
+            }
+
+            .watch-stage {
+                min-height: 290px;
+            }
+
+            section {
+                padding: 58px 0;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .product-card,
+            .form-card {
+                padding: 22px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .checks {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width:390px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container nav">
+
+            <a class="brand" href="#inicio">
+                <span class="brand-icon">P</span>
+                <span>
+                    PulseOne
+                    <small>TECH & LIFESTYLE</small>
+                </span>
+            </a>
+
+            <button class="menu" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+
+            <nav class="links" id="navLinks">
+                <a href="#recursos">Recursos</a>
+                <a href="#produto">Produto</a>
+                <a href="#contato" class="btn">Quero conhecer</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main id="inicio">
+
+        <section class="hero" data-section="inicio">
+            <div class="container hero-grid">
+
+                <div>
+                    <span class="eyebrow">✦ Tecnologia no seu ritmo</span>
+
+                    <h1>
+                        Seu dia mais conectado.
+                        <span>Você no controle.</span>
+                    </h1>
+
+                    <p class="hero-copy">
+                        Conheça o PulseOne Pro, o smartwatch que combina design
+                        moderno, acompanhamento de atividades e praticidade
+                        para a sua rotina.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a class="btn" href="#produto" data-track="hero-produto">
+                            Conhecer o produto →
+                        </a>
+
+                        <a class="btn light" href="#contato" data-track="hero-contato">
+                            Falar com a equipe
+                        </a>
+                    </div>
+
+                    <p class="hero-note">
+                        Design elegante • Conforto diário • Conectividade inteligente
+                    </p>
+                </div>
+
+                <div class="watch-stage" aria-label="Ilustração demonstrativa de um smartwatch">
+
+                    <span class="floating-tag tag-one">♥ Saúde em foco</span>
+
+                    <div class="watch">
+                        <div class="watch-screen">
+                            <small>PULSEONE</small>
+                            <strong>10:28</strong>
+                            <small>QUARTA-FEIRA</small>
+                            <span class="pulse">♥ 78 BPM</span>
+                        </div>
+                    </div>
+
+                    <span class="floating-tag tag-two">◉ Seu ritmo, seus dados</span>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="features" id="recursos" data-section="recursos">
+            <div class="container">
+
+                <div class="section-heading">
+                    <h2>Tecnologia que acompanha você</h2>
+                    <p>
+                        Recursos pensados para deixar sua rotina mais prática,
+                        organizada e conectada.
+                    </p>
+                </div>
+
+                <div class="feature-grid">
+
+                    <article class="feature">
+                        <div class="feature-icon">❤️</div>
+                        <h3>Monitoramento diário</h3>
+                        <p>
+                            Acompanhe indicadores de bem-estar e tenha mais
+                            informações sobre sua rotina.
+                        </p>
+                    </article>
+
+                    <article class="feature">
+                        <div class="feature-icon">🏃</div>
+                        <h3>Modos esportivos</h3>
+                        <p>
+                            Registre atividades e acompanhe sua evolução
+                            durante os exercícios.
+                        </p>
+                    </article>
+
+                    <article class="feature">
+                        <div class="feature-icon">🔔</div>
+                        <h3>Notificações</h3>
+                        <p>
+                            Visualize alertas e notificações compatíveis
+                            sem precisar pegar o celular.
+                        </p>
+                    </article>
+
+                    <article class="feature">
+                        <div class="feature-icon">🔋</div>
+                        <h3>Bateria duradoura</h3>
+                        <p>
+                            Mais praticidade para acompanhar seus compromissos
+                            ao longo do dia.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="product" id="produto" data-section="produto">
+            <div class="container">
+
+                <div class="product-card">
+
+                    <div class="product-visual">
+                        <div class="mini-watch">◷</div>
+                    </div>
+
+                    <div class="product-info">
+
+                        <span class="eyebrow">DESTAQUE DA LOJA</span>
+
+                        <h2>PulseOne Pro</h2>
+
+                        <p>
+                            Um smartwatch versátil para quem busca unir estilo,
+                            conectividade e acompanhamento de atividades
+                            em um só dispositivo.
+                        </p>
+
+                        <div class="price">
+                            R$ 349,90
+                            <small>preço demonstrativo</small>
+                        </div>
+
+                        <ul class="checks">
+                            <li>Tela colorida</li>
+                            <li>Conexão Bluetooth</li>
+                            <li>Modos de atividade</li>
+                            <li>Pulseira confortável</li>
+                        </ul>
+
+                        <a href="#contato" class="btn" data-track="produto-interesse">
+                            Tenho interesse
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="contato" data-section="contato">
+            <div class="container">
+
+                <div class="section-heading">
+                    <h2>Cadastre seu interesse</h2>
+                    <p>
+                        Preencha os dados abaixo. O formulário valida as informações
+                        e registra o cadastro nesta demonstração local.
+                    </p>
+                </div>
+
+                <div class="form-card">
+
+                    <h3>Cadastro de cliente</h3>
+
+                    <p class="form-intro">
+                        Leva menos de um minuto para preencher.
+                    </p>
+
+                    <form id="customerForm" novalidate>
+
+                        <div class="form-grid">
+
+                            <div class="field" id="nameField">
+                                <label for="nome">Nome completo *</label>
+                                <input id="nome" name="nome" placeholder="Ex.: João da Silva" required>
+                                <small class="error"></small>
+                            </div>
+
+                            <div class="field" id="emailField">
+                                <label for="email">E-mail *</label>
+                                <input id="email" name="email" type="email" placeholder="joao@email.com" required>
+                                <small class="error"></small>
+                            </div>
+
+                            <div class="field" id="phoneField">
+                                <label for="telefone">Telefone / WhatsApp *</label>
+                                <input id="telefone" name="telefone" type="tel" placeholder="(11) 99999-9999" required>
+                                <small class="error"></small>
+                            </div>
+
+                            <div class="field">
+                                <label for="perfil">Perfil</label>
+                                <select id="perfil" name="perfil">
+                                    <option value="Estudante">Estudante</option>
+                                    <option value="Profissional">Profissional</option>
+                                    <option value="Uso pessoal">Uso pessoal</option>
+                                    <option value="Empresa">Empresa</option>
+                                </select>
+                            </div>
+
+                            <div class="field full">
+                                <label for="interesse">Produto de interesse</label>
+                                <select id="interesse" name="interesse">
+                                    <option>PulseOne Pro</option>
+                                    <option>Quero receber mais informações</option>
+                                </select>
+                            </div>
+
+                            <div class="field full">
+                                <label for="mensagem">Observações (opcional)</label>
+                                <textarea id="mensagem" name="mensagem"
+                                    placeholder="Conte o que gostaria de saber sobre o produto."></textarea>
+                            </div>
+
+                        </div>
+
+                        <button class="btn" type="submit" data-track="form-submit">
+                            Cadastrar interesse →
+                        </button>
+
+                        <div class="success" id="formSuccess" role="status">
+                            Cadastro realizado com sucesso!
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <strong>PulseOne</strong>
+            <p>
+                Projeto demonstrativo acadêmico • Dados e preço fictícios • © 2026
+            </p>
+        </div>
+    </footer>
+
+    <!-- PAINEL ANALYTICS -->
+
+    <button class="debug-fab" id="debugFab" aria-label="Abrir painel de analytics"
+        title="Painel de Analytics">📊</button>
+
+    <aside class="debug-panel" id="debugPanel" role="dialog" aria-label="Painel de Analytics">
+
+        <h4>📊 Analytics local (didático)</h4>
+
+        <div class="stat">
+            <span>Eventos registrados</span>
+            <strong id="statEvents">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>ID da sessão</span>
+            <strong id="statSession">—</strong>
+        </div>
+
+        <div class="stat">
+            <span>Tempo na página</span>
+            <strong id="statTime">0s</strong>
+        </div>
+
+        <div class="stat">
+            <span>Rolagem máxima</span>
+            <strong id="statScroll">0%</strong>
+        </div>
+
+        <div class="stat">
+            <span>Seção mais visitada</span>
+            <strong id="statSection">—</strong>
+        </div>
+
+        <div class="stat">
+            <span>Cadastros enviados</span>
+            <strong id="statForms">0</strong>
+        </div>
+
+        <div class="debug-actions">
+
+            <button class="primary" id="btnUpdate">
+                Atualizar painel
+            </button>
+
+            <button id="btnShowJson">
+                Ver JSON
+            </button>
+
+            <button id="btnExport">
+                Exportar dados
+            </button>
+
+            <button class="danger" id="btnClear">
+                Limpar analytics
+            </button>
+
+        </div>
+
+        <textarea id="jsonPreview" placeholder="O JSON dos dados aparecerá aqui..." readonly></textarea>
+
+        <p style="font-size:.68rem;color:#aeb5c8;margin-top:8px">
+            Os dados ficam armazenados somente neste navegador (localStorage).
+            Não são enviados para um servidor.
+        </p>
+
+    </aside>
+
+    <script>
+
+        // ==========================================
+        // DADOS DEMONSTRATIVOS: 5 CLIENTES INICIAIS
+        // ==========================================
+
+        const CLIENTS_KEY = "pulseone_clientes";
+        const ANALYTICS_KEY = "pulseone_analytics";
+
+        const clientesIniciais = [
+
+            {
+                nome: "Mariana Costa",
+                email: "mariana.costa@email.com",
+                telefone: "(11) 98765-4321",
+                perfil: "Estudante",
+                interesse: "PulseOne Pro",
+                mensagem: "Gostaria de conhecer as funções esportivas."
+            },
+
+            {
+                nome: "Lucas Almeida",
+                email: "lucas.almeida@email.com",
+                telefone: "(21) 97654-3210",
+                perfil: "Profissional",
+                interesse: "PulseOne Pro",
+                mensagem: "Tenho interesse em notificações e conectividade."
+            },
+
+            {
+                nome: "Beatriz Oliveira",
+                email: "beatriz.oliveira@email.com",
+                telefone: "(31) 96543-2109",
+                perfil: "Uso pessoal",
+                interesse: "PulseOne Pro",
+                mensagem: "Quero presentear uma pessoa da família."
+            },
+
+            {
+                nome: "Rafael Santos",
+                email: "rafael.santos@email.com",
+                telefone: "(41) 95432-1098",
+                perfil: "Empresa",
+                interesse: "PulseOne Pro",
+                mensagem: "Solicito informações para compra em quantidade."
+            },
+
+            {
+                nome: "Camila Ferreira",
+                email: "camila.ferreira@email.com",
+                telefone: "(51) 94321-0987",
+                perfil: "Estudante",
+                interesse: "PulseOne Pro",
+                mensagem: "Gostaria de saber mais sobre a bateria."
+            }
+
+        ];
+
+        // ==========================================
+        // ARMAZENAMENTO DOS CLIENTES
+        // ==========================================
+
+        function getClients() {
+
+            try {
+
+                const saved = JSON.parse(
+                    localStorage.getItem(CLIENTS_KEY)
+                );
+
+                if (Array.isArray(saved)) {
+                    return saved;
+                }
+
+            } catch (e) { }
+
+            localStorage.setItem(
+                CLIENTS_KEY,
+                JSON.stringify(clientesIniciais)
+            );
+
+            return clientesIniciais.slice();
+        }
+
+        function saveClients(data) {
+
+            localStorage.setItem(
+                CLIENTS_KEY,
+                JSON.stringify(data)
+            );
+
+        }
+
+        // Inicializa os 5 clientes caso ainda não existam.
+        getClients();
+
+        // ==========================================
+        // ANALYTICS LOCAL (DIDÁTICO)
+        // ==========================================
+
+        (function () {
+
+            const KEY = ANALYTICS_KEY;
+
+            const sessionId =
+                "PO-" + Date.now().toString(36).toUpperCase();
+
+            const startTime = Date.now();
+
+            let maxScroll = 0;
+            let formStarted = false;
+            let formSent = false;
+
+            const sectionTimes = {};
+
+            let currentSection = null;
+            let sectionStart = null;
+
+            function readEvents() {
+
+                try {
+                    return JSON.parse(localStorage.getItem(KEY)) || [];
+                } catch (e) {
+                    return [];
+                }
+
+            }
+
+            function track(type, data) {
+
+                const events = readEvents();
+
+                events.push({
+                    tipo: type,
+                    timestamp: new Date().toISOString(),
+                    sessao: sessionId,
+                    dados: data || {}
+                });
+
+                localStorage.setItem(KEY, JSON.stringify(events));
+
+                updatePanel();
+
+            }
+
+            // REGISTRO DE ACESSO À PÁGINA
+
+            track("page_view", {
+                pagina: location.pathname || "index.html",
+                origem: document.referrer || "acesso direto"
+            });
+
+            // ACOMPANHAMENTO DE ROLAGEM
+
+            document.addEventListener("scroll", function () {
+
+                const doc = document.documentElement;
+
+                const height = doc.scrollHeight - window.innerHeight;
+
+                const pct = height > 0
+                    ? Math.round(window.scrollY / height * 100)
+                    : 0;
+
+                if (pct > maxScroll) {
+
+                    maxScroll = pct;
+
+                    if ([25, 50, 75, 100].includes(pct)) {
+                        track("scroll", {
+                            profundidade: pct
+                        });
+                    }
+
+                }
+
+            }, { passive: true });
+
+            // REGISTRO DE CLIQUES
+
+            document.addEventListener("click", function (e) {
+
+                const target = e.target.closest("[data-track]");
+
+                if (target) {
+
+                    track("cta_click", {
+                        track: target.dataset.track,
+                        texto: (target.textContent || "").trim().slice(0, 60)
+                    });
+
+                }
+
+            });
+
+            document.addEventListener("click", function (e) {
+
+                if (
+                    e.target.closest(".debug-panel") ||
+                    e.target.closest(".debug-fab")
+                ) {
+                    return;
+                }
+
+                track("click", {
+                    elemento: e.target.tagName.toLowerCase(),
+                    id: e.target.id || "",
+                    scrollY: window.scrollY
+                });
+
+            });
+
+            // TEMPO NAS SEÇÕES
+
+            if ("IntersectionObserver" in window) {
+
+                const observer = new IntersectionObserver(entries => {
+
+                    entries.forEach(entry => {
+
+                        const name = entry.target.dataset.section;
+
+                        if (entry.isIntersecting) {
+
+                            if (currentSection && sectionStart) {
+
+                                const duration = Math.round(
+                                    (Date.now() - sectionStart) / 1000
+                                );
+
+                                sectionTimes[currentSection] =
+                                    (sectionTimes[currentSection] || 0) + duration;
+
+                                track("time_on_section", {
+                                    secao: currentSection,
+                                    duracao_s: duration
+                                });
+
+                            }
+
+                            currentSection = name;
+                            sectionStart = Date.now();
+
+                        } else if (
+                            currentSection === name && sectionStart
+                        ) {
+
+                            const duration = Math.round(
+                                (Date.now() - sectionStart) / 1000
+                            );
+
+                            sectionTimes[name] =
+                                (sectionTimes[name] || 0) + duration;
+
+                            track("time_on_section", {
+                                secao: name,
+                                duracao_s: duration
+                            });
+
+                            currentSection = null;
+                            sectionStart = null;
+
+                        }
+
+                    });
+
+                }, { threshold: .5 });
+
+                document.querySelectorAll("[data-section]").forEach(section => {
+                    observer.observe(section);
+                });
+
+            }
+
+            // ACOMPANHAMENTO DO FORMULÁRIO
+
+            const form = document.getElementById("customerForm");
+
+            form.addEventListener("input", () => {
+
+                if (!formStarted) {
+
+                    formStarted = true;
+
+                    track("form_start", {});
+
+                }
+
+            });
+
+            form.addEventListener("submit", () => {
+
+                formSent = true;
+
+                const name = document.getElementById("nome").value.trim();
+                const email = document.getElementById("email").value.trim();
+                const phone = document.getElementById("telefone").value.trim();
+
+                track("form_submit", {
+
+                    nome_mascarado: name.split(" ")[0] + " ***",
+                    email_mascarado: maskEmail(email),
+                    telefone_mascarado: maskPhone(phone),
+                    produto: document.getElementById("interesse").value,
+                    perfil: document.getElementById("perfil").value
+
+                });
+
+            });
+
+            function maskEmail(email) {
+
+                const p = email.split("@");
+
+                return p.length === 2
+                    ? p[0].slice(0, 2) + "***@" + p[1]
+                    : "***";
+
+            }
+
+            function maskPhone(phone) {
+
+                const n = phone.replace(/\D/g, "");
+
+                return n.length >= 10
+                    ? "(" + n.slice(0, 2) + ") *****-" + n.slice(-4)
+                    : "***";
+
+            }
+
+            // REGISTRO DE SAÍDA
+
+            window.addEventListener("beforeunload", () => {
+
+                if (formStarted && !formSent) {
+                    track("form_abandon", {});
+                }
+
+                if (currentSection && sectionStart) {
+
+                    const d = Math.round(
+                        (Date.now() - sectionStart) / 1000
+                    );
+
+                    sectionTimes[currentSection] =
+                        (sectionTimes[currentSection] || 0) + d;
+
+                }
+
+                track("exit", {
+
+                    duracao_total_s: Math.round(
+                        (Date.now() - startTime) / 1000
+                    ),
+
+                    scroll_max: maxScroll,
+                    tempo_por_secao: sectionTimes
+
+                });
+
+            });
+
+            // ==========================================
+            // PAINEL DO ANALYTICS
+            // ==========================================
+
+            const panel = document.getElementById("debugPanel");
+
+            document.getElementById("debugFab").addEventListener("click", () => {
+
+                panel.classList.toggle("show");
+
+                updatePanel();
+
+            });
+
+            document.getElementById("btnUpdate").addEventListener(
+                "click",
+                updatePanel
+            );
+
+            // MONTA OS DADOS COMPLETOS DO JSON
+
+            function getCompleteData() {
+
+                return {
+
+                    data_exportacao: new Date().toISOString(),
+
+                    clientes: getClients(),
+
+                    analytics: readEvents()
+
+                };
+
+            }
+
+            // VISUALIZAR JSON
+
+            document.getElementById("btnShowJson").addEventListener("click", () => {
+
+                const dados = getCompleteData();
+
+                document.getElementById("jsonPreview").value =
+                    JSON.stringify(dados, null, 2);
+
+            });
+
+            // EXPORTAR JSON COMPLETO
+
+            document.getElementById("btnExport").addEventListener("click", () => {
+
+                const dados = getCompleteData();
+
+                const blob = new Blob(
+                    [JSON.stringify(dados, null, 2)],
+                    { type: "application/json" }
+                );
+
+                const url = URL.createObjectURL(blob);
+
+                const a = document.createElement("a");
+
+                a.href = url;
+                a.download = "pulseone-dados-completos.json";
+
+                document.body.appendChild(a);
+
+                a.click();
+
+                document.body.removeChild(a);
+
+                URL.revokeObjectURL(url);
+
+            });
+
+            // LIMPAR SOMENTE O ANALYTICS
+
+            document.getElementById("btnClear").addEventListener("click", () => {
+
+                if (confirm(
+                    "Apagar todos os eventos do Analytics local? Os cadastros de clientes serão mantidos."
+                )) {
+
+                    localStorage.removeItem(KEY);
+
+                    document.getElementById("jsonPreview").value = "";
+
+                    updatePanel();
+
+                }
+
+            });
+
+            // ATUALIZA OS INDICADORES DO PAINEL
+
+            function updatePanel() {
+
+                const events = readEvents();
+
+                document.getElementById("statEvents").textContent =
+                    events.length;
+
+                document.getElementById("statSession").textContent =
+                    sessionId.slice(-8);
+
+                document.getElementById("statTime").textContent =
+                    Math.round((Date.now() - startTime) / 1000) + "s";
+
+                document.getElementById("statScroll").textContent =
+                    maxScroll + "%";
+
+                let section = "—";
+                let longest = 0;
+
+                Object.keys(sectionTimes).forEach(key => {
+
+                    if (sectionTimes[key] > longest) {
+
+                        longest = sectionTimes[key];
+                        section = key;
+
+                    }
+
+                });
+
+                document.getElementById("statSection").textContent =
+                    section;
+
+                document.getElementById("statForms").textContent =
+                    events.filter(event => event.tipo === "form_submit").length;
+
+            }
+
+            setInterval(updatePanel, 2000);
+
+        })();
+
+        // ==========================================
+        // MENU RESPONSIVO
+        // ==========================================
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", () => {
+
+            const open = navLinks.classList.toggle("open");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                open ? "true" : "false"
+            );
+
+            menuToggle.textContent = open ? "✕" : "☰";
+
+        });
+
+        navLinks.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navLinks.classList.remove("open");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+                menuToggle.textContent = "☰";
+
+            });
+
+        });
+
+        // ==========================================
+        // VALIDAÇÃO E CADASTRO DE CLIENTES
+        // ==========================================
+
+        const customerForm = document.getElementById("customerForm");
+
+        customerForm.addEventListener("submit", event => {
+
+            event.preventDefault();
+
+            const nome = document.getElementById("nome").value.trim();
+
+            const email = document.getElementById("email").value.trim();
+
+            const telefone = document.getElementById("telefone").value.trim();
+
+            const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+            const digits = telefone.replace(/\D/g, "");
+
+            document.querySelectorAll(".error").forEach(el => {
+                el.textContent = "";
+            });
+
+            let valid = true;
+
+            if (nome.length < 3) {
+
+                document.querySelector("#nameField .error").textContent =
+                    "Informe seu nome completo.";
+
+                valid = false;
+
+            }
+
+            if (!validEmail) {
+
+                document.querySelector("#emailField .error").textContent =
+                    "Informe um e-mail válido.";
+
+                valid = false;
+
+            }
+
+            if (digits.length < 10 || digits.length > 11) {
+
+                document.querySelector("#phoneField .error").textContent =
+                    "Informe um telefone com DDD.";
+
+                valid = false;
+
+            }
+
+            if (!valid) {
+                return;
+            }
+
+            // ADICIONA O NOVO CLIENTE À LISTA INTERNA
+
+            const clients = getClients();
+
+            clients.push({
+
+                nome: nome,
+                email: email,
+                telefone: telefone,
+
+                perfil: document.getElementById("perfil").value,
+
+                interesse: document.getElementById("interesse").value,
+
+                mensagem: document.getElementById("mensagem").value.trim()
+
+            });
+
+            saveClients(clients);
+
+            // CONFIRMAÇÃO DO CADASTRO
+
+            document.getElementById("formSuccess").classList.add("show");
+
+            customerForm.reset();
+
+            setTimeout(() => {
+
+                document.getElementById("formSuccess").classList.remove("show");
+
+            }, 5000);
+
+        });
+
+    </script>
+
+</body>
+
+</html>

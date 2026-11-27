@@ -1,0 +1,56 @@
+{
+  "data_exportacao": "2026-11-27T19:44:33.976Z",
+  "clientes": [
+    {
+      "nome": "Mariana Costa",
+      "email": "mariana.costa@email.com",
+      "telefone": "(11) 98765-4321",
+      "perfil": "Estudante",
+      "interesse": "PulseOne Pro",
+      "mensagem": "Gostaria de conhecer as funções esportivas."
+    },
+    {
+      "nome": "Lucas Almeida",
+      "email": "lucas.almeida@email.com",
+      "telefone": "(21) 97654-3210",
+      "perfil": "Profissional",
+      "interesse": "PulseOne Pro",
+      "mensagem": "Tenho interesse em notificações e conectividade."
+    },
+    {
+      "nome": "Beatriz Oliveira",
+      "email": "beatriz.oliveira@email.com",
+      "telefone": "(31) 96543-2109",
+      "perfil": "Uso pessoal",
+      "interesse": "PulseOne Pro",
+      "mensagem": "Quero presentear uma pessoa da família."
+    },
+    {
+      "nome": "Rafael Santos",
+      "email": "rafael.santos@email.com",
+      "telefone": "(41) 95432-1098",
+      "perfil": "Empresa",
+      "interesse": "PulseOne Pro",
+      "mensagem": "Solicito informações para compra em quantidade."
+    },
+    {
+      "nome": "Camila Ferreira",
+      "email": "camila.ferreira@email.com",
+      "telefone": "(51) 94321-0987",
+      "perfil": "Estudante",
+      "interesse": "PulseOne Pro",
+      "mensagem": "Gostaria de saber mais sobre a bateria."
+    }
+  ],
+  "analytics": [
+    {
+      "tipo": "page_view",
+      "timestamp": "2026-11-27T19:44:23.074Z",
+      "sessao": "PO-MWZE40MA",
+      "dados": {
+        "pagina": "/C:/Users/LabInfo/Desktop/tema-4aw/index.html",
+        "origem": "acesso direto"
+      }
+    }
+  ]
+}
